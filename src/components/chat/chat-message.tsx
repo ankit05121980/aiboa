@@ -6,7 +6,12 @@ import { toast } from "sonner";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Markdown } from "@/components/chat/markdown";
-import { AreaTrend, BarSeries, DonutSeries, LineSeries } from "@/components/charts/charts";
+import {
+  AreaTrend,
+  BarSeries,
+  DonutSeries,
+  LineSeries,
+} from "@/components/charts/charts";
 import type { ChatMessage as ChatMessageType } from "@/types";
 import { cn } from "@/lib/utils";
 
@@ -20,16 +25,33 @@ function ChartBlock({ chart }: { chart: NonNullable<ChatMessageType["chart"]> })
   }));
 
   return (
-    <div className="mt-3 rounded-xl border border-border bg-card p-4">
-      <p className="mb-2 text-xs font-medium text-muted-foreground">{chart.title}</p>
+    <div className="border-border bg-card mt-3 rounded-xl border p-4">
+      <p className="text-muted-foreground mb-2 text-xs font-medium">{chart.title}</p>
       {chart.type === "bar" && (
-        <BarSeries data={chart.data} categoryKey={chart.categoryKey} series={series} height={240} layout="vertical" />
+        <BarSeries
+          data={chart.data}
+          categoryKey={chart.categoryKey}
+          series={series}
+          height={240}
+          layout="vertical"
+        />
       )}
       {chart.type === "line" && (
-        <LineSeries data={chart.data} categoryKey={chart.categoryKey} series={series} valuePrefix="$" height={240} />
+        <LineSeries
+          data={chart.data}
+          categoryKey={chart.categoryKey}
+          series={series}
+          valuePrefix="$"
+          height={240}
+        />
       )}
       {chart.type === "area" && (
-        <AreaTrend data={chart.data} categoryKey={chart.categoryKey} series={series} height={240} />
+        <AreaTrend
+          data={chart.data}
+          categoryKey={chart.categoryKey}
+          series={series}
+          height={240}
+        />
       )}
       {chart.type === "pie" && (
         <DonutSeries
@@ -65,13 +87,18 @@ export function ChatMessage({ message }: { message: ChatMessageType }) {
         )}
       </Avatar>
 
-      <div className={cn("min-w-0 max-w-[85%] space-y-1", isUser && "flex flex-col items-end")}>
+      <div
+        className={cn(
+          "max-w-[85%] min-w-0 space-y-1",
+          isUser && "flex flex-col items-end"
+        )}
+      >
         <div
           className={cn(
-            "rounded-2xl px-4 py-3 shadow-soft",
+            "shadow-soft rounded-2xl px-4 py-3",
             isUser
               ? "gradient-brand text-white"
-              : "border border-border bg-card text-card-foreground"
+              : "border-border bg-card text-card-foreground border"
           )}
         >
           {isUser ? (
@@ -83,9 +110,9 @@ export function ChatMessage({ message }: { message: ChatMessageType }) {
           {message.chart && <ChartBlock chart={message.chart} />}
 
           {message.table && (
-            <div className="mt-3 overflow-x-auto rounded-xl border border-border">
+            <div className="border-border mt-3 overflow-x-auto rounded-xl border">
               <table className="w-full text-sm">
-                <thead className="bg-muted/50 text-left text-muted-foreground">
+                <thead className="bg-muted/50 text-muted-foreground text-left">
                   <tr>
                     {message.table.columns.map((c) => (
                       <th key={c} className="px-3 py-2 font-semibold">
@@ -96,13 +123,15 @@ export function ChatMessage({ message }: { message: ChatMessageType }) {
                 </thead>
                 <tbody>
                   {message.table.rows.map((row, i) => (
-                    <tr key={i} className="border-t border-border">
+                    <tr key={i} className="border-border border-t">
                       {row.map((cell, j) => (
                         <td
                           key={j}
                           className={cn(
                             "px-3 py-2",
-                            j === 0 ? "font-medium text-foreground" : "text-muted-foreground"
+                            j === 0
+                              ? "text-foreground font-medium"
+                              : "text-muted-foreground"
                           )}
                         >
                           {cell}
@@ -128,7 +157,7 @@ export function ChatMessage({ message }: { message: ChatMessageType }) {
                 navigator.clipboard.writeText(message.content);
                 toast.success("Copied to clipboard");
               }}
-              className="ml-auto text-muted-foreground transition-colors hover:text-foreground"
+              className="text-muted-foreground hover:text-foreground ml-auto transition-colors"
               aria-label="Copy"
             >
               <Copy className="size-3.5" />
@@ -153,11 +182,11 @@ export function TypingIndicator() {
           <Sparkles className="size-4" />
         </AvatarFallback>
       </Avatar>
-      <div className="flex items-center gap-1.5 rounded-2xl border border-border bg-card px-4 py-4">
+      <div className="border-border bg-card flex items-center gap-1.5 rounded-2xl border px-4 py-4">
         {[0, 1, 2].map((i) => (
           <motion.span
             key={i}
-            className="size-2 rounded-full bg-muted-foreground"
+            className="bg-muted-foreground size-2 rounded-full"
             animate={{ opacity: [0.3, 1, 0.3], y: [0, -3, 0] }}
             transition={{ duration: 1, repeat: Infinity, delay: i * 0.15 }}
           />

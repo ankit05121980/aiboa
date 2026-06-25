@@ -1,10 +1,4 @@
-import {
-  Files,
-  FileCheck2,
-  MessagesSquare,
-  FileText,
-  HardDrive,
-} from "lucide-react";
+import { Files, FileCheck2, MessagesSquare, FileText, HardDrive } from "lucide-react";
 import {
   BadgeDollarSign,
   ShieldCheck,
@@ -133,6 +127,19 @@ export const supplierHeatmap = [
   { supplier: "Soylent", onTime: 92, delayed: 8, risk: "low" },
   { supplier: "Hooli", onTime: 74, delayed: 26, risk: "medium" },
 ];
+
+/** Supplier on-time delivery rate by week — drives the analytics heatmap. */
+export const heatmapMatrix = {
+  rows: ["Globex", "Initech", "Umbrella", "Soylent", "Hooli"],
+  cols: ["W1", "W2", "W3", "W4", "W5", "W6"],
+  values: [
+    [98, 95, 97, 96, 99, 94],
+    [88, 76, 81, 70, 84, 79],
+    [72, 61, 55, 68, 49, 64],
+    [94, 90, 93, 96, 91, 95],
+    [80, 74, 69, 77, 71, 73],
+  ],
+};
 
 /* -------------------------------------------------------------------------- */
 /*  Files                                                                     */

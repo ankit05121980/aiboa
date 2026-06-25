@@ -33,8 +33,10 @@ export function DataTable({ columns, rows, pageSize = 6 }: DataTableProps) {
       result = [...result].sort((a, b) => {
         const av = a[sortCol];
         const bv = b[sortCol];
-        const an = typeof av === "number" ? av : parseFloat(String(av).replace(/[^0-9.-]/g, ""));
-        const bn = typeof bv === "number" ? bv : parseFloat(String(bv).replace(/[^0-9.-]/g, ""));
+        const an =
+          typeof av === "number" ? av : parseFloat(String(av).replace(/[^0-9.-]/g, ""));
+        const bn =
+          typeof bv === "number" ? bv : parseFloat(String(bv).replace(/[^0-9.-]/g, ""));
         let cmp: number;
         if (!isNaN(an) && !isNaN(bn)) cmp = an - bn;
         else cmp = String(av).localeCompare(String(bv));
@@ -61,7 +63,7 @@ export function DataTable({ columns, rows, pageSize = 6 }: DataTableProps) {
     <div className="space-y-3">
       <div className="flex items-center justify-between gap-3">
         <div className="relative max-w-xs flex-1">
-          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Search className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2" />
           <Input
             value={query}
             onChange={(e) => {
@@ -72,20 +74,20 @@ export function DataTable({ columns, rows, pageSize = 6 }: DataTableProps) {
             className="h-9 pl-9"
           />
         </div>
-        <span className="text-xs text-muted-foreground">
+        <span className="text-muted-foreground text-xs">
           {filtered.length.toLocaleString()} rows
         </span>
       </div>
 
-      <div className="overflow-x-auto rounded-xl border border-border">
+      <div className="border-border overflow-x-auto rounded-xl border">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-border bg-muted/50">
+            <tr className="border-border bg-muted/50 border-b">
               {columns.map((col, i) => (
                 <th
                   key={col}
                   onClick={() => toggleSort(i)}
-                  className="cursor-pointer select-none whitespace-nowrap px-4 py-3 text-left font-semibold text-muted-foreground transition-colors hover:text-foreground"
+                  className="text-muted-foreground hover:text-foreground cursor-pointer px-4 py-3 text-left font-semibold whitespace-nowrap transition-colors select-none"
                 >
                   <span className="inline-flex items-center gap-1">
                     {col}
@@ -105,15 +107,15 @@ export function DataTable({ columns, rows, pageSize = 6 }: DataTableProps) {
               <tr
                 key={ri}
                 className={cn(
-                  "border-b border-border transition-colors last:border-0 hover:bg-muted/40"
+                  "border-border hover:bg-muted/40 border-b transition-colors last:border-0"
                 )}
               >
                 {row.map((cell, ci) => (
                   <td
                     key={ci}
                     className={cn(
-                      "whitespace-nowrap px-4 py-3",
-                      ci === 0 ? "font-medium text-foreground" : "text-muted-foreground"
+                      "px-4 py-3 whitespace-nowrap",
+                      ci === 0 ? "text-foreground font-medium" : "text-muted-foreground"
                     )}
                   >
                     {cell}
@@ -126,7 +128,7 @@ export function DataTable({ columns, rows, pageSize = 6 }: DataTableProps) {
       </div>
 
       <div className="flex items-center justify-between">
-        <p className="text-xs text-muted-foreground">
+        <p className="text-muted-foreground text-xs">
           Page {current + 1} of {pageCount}
         </p>
         <div className="flex gap-1.5">

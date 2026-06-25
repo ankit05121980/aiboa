@@ -42,7 +42,7 @@ export function Topbar({ onOpenMobileNav }: TopbarProps) {
   const unread = notifications.filter((n) => !n.read).length;
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 items-center gap-2 border-b border-border glass px-4 sm:gap-3 sm:px-6">
+    <header className="border-border glass sticky top-0 z-30 flex h-16 items-center gap-2 border-b px-4 sm:gap-3 sm:px-6">
       <Button
         variant="ghost"
         size="icon"
@@ -56,14 +56,14 @@ export function Topbar({ onOpenMobileNav }: TopbarProps) {
       {/* Workspace switcher */}
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <button className="flex items-center gap-2 rounded-xl border border-border bg-card px-2.5 py-1.5 text-sm font-medium transition-colors hover:bg-muted">
-            <span className="grid size-7 place-items-center rounded-lg gradient-brand text-xs font-semibold text-white">
+          <button className="border-border bg-card hover:bg-muted flex items-center gap-2 rounded-xl border px-2.5 py-1.5 text-sm font-medium transition-colors">
+            <span className="gradient-brand grid size-7 place-items-center rounded-lg text-xs font-semibold text-white">
               {activeWorkspace.initials}
             </span>
             <span className="hidden max-w-[140px] truncate sm:block">
               {activeWorkspace.name}
             </span>
-            <ChevronsUpDown className="size-4 text-muted-foreground" />
+            <ChevronsUpDown className="text-muted-foreground size-4" />
           </button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="start" className="w-64">
@@ -74,19 +74,19 @@ export function Topbar({ onOpenMobileNav }: TopbarProps) {
               onClick={() => setActiveWorkspace(ws)}
               className="gap-2.5"
             >
-              <span className="grid size-7 place-items-center rounded-lg gradient-brand text-xs font-semibold text-white">
+              <span className="gradient-brand grid size-7 place-items-center rounded-lg text-xs font-semibold text-white">
                 {ws.initials}
               </span>
               <span className="flex-1">
-                <span className="block text-sm font-medium text-foreground">
+                <span className="text-foreground block text-sm font-medium">
                   {ws.name}
                 </span>
-                <span className="block text-xs text-muted-foreground">
+                <span className="text-muted-foreground block text-xs">
                   {ws.plan} plan
                 </span>
               </span>
               {ws.id === activeWorkspace.id && (
-                <Check className="size-4 text-primary" />
+                <Check className="text-primary size-4" />
               )}
             </DropdownMenuItem>
           ))}
@@ -99,12 +99,12 @@ export function Topbar({ onOpenMobileNav }: TopbarProps) {
 
       {/* Search */}
       <div className="relative ml-1 hidden max-w-md flex-1 md:block">
-        <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+        <Search className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2" />
         <input
           placeholder="Search files, reports, conversations…"
-          className="h-10 w-full rounded-xl border border-border bg-card pl-9 pr-16 text-sm outline-none transition-all placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/30"
+          className="border-border bg-card placeholder:text-muted-foreground focus:border-primary focus:ring-primary/30 h-10 w-full rounded-xl border pr-16 pl-9 text-sm transition-all outline-none focus:ring-2"
         />
-        <kbd className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md border border-border bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">
+        <kbd className="border-border bg-muted text-muted-foreground absolute top-1/2 right-3 -translate-y-1/2 rounded-md border px-1.5 py-0.5 text-[10px] font-medium">
           ⌘K
         </kbd>
       </div>
@@ -118,10 +118,15 @@ export function Topbar({ onOpenMobileNav }: TopbarProps) {
         {/* Notifications */}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="icon" className="relative" aria-label="Notifications">
+            <Button
+              variant="ghost"
+              size="icon"
+              className="relative"
+              aria-label="Notifications"
+            >
               <Bell />
               {unread > 0 && (
-                <span className="absolute right-1.5 top-1.5 grid size-4 place-items-center rounded-full bg-danger text-[9px] font-bold text-white">
+                <span className="bg-danger absolute top-1.5 right-1.5 grid size-4 place-items-center rounded-full text-[9px] font-bold text-white">
                   {unread}
                 </span>
               )}
@@ -139,21 +144,17 @@ export function Topbar({ onOpenMobileNav }: TopbarProps) {
                 className="flex flex-col items-start gap-0.5 py-2.5"
               >
                 <div className="flex w-full items-center gap-2">
-                  {!n.read && <span className="size-1.5 rounded-full bg-primary" />}
-                  <span className="text-sm font-medium text-foreground">
-                    {n.title}
-                  </span>
-                  <span className="ml-auto text-[11px] text-muted-foreground">
+                  {!n.read && <span className="bg-primary size-1.5 rounded-full" />}
+                  <span className="text-foreground text-sm font-medium">{n.title}</span>
+                  <span className="text-muted-foreground ml-auto text-[11px]">
                     {timeAgo(n.timestamp)}
                   </span>
                 </div>
-                <span className="text-xs text-muted-foreground">
-                  {n.description}
-                </span>
+                <span className="text-muted-foreground text-xs">{n.description}</span>
               </DropdownMenuItem>
             ))}
             <DropdownMenuSeparator />
-            <DropdownMenuItem asChild className="justify-center text-primary">
+            <DropdownMenuItem asChild className="text-primary justify-center">
               <Link href="/activity">View all activity</Link>
             </DropdownMenuItem>
           </DropdownMenuContent>
@@ -164,7 +165,7 @@ export function Topbar({ onOpenMobileNav }: TopbarProps) {
           <DropdownMenuTrigger asChild>
             <motion.button
               whileTap={{ scale: 0.95 }}
-              className="ml-1 rounded-full ring-2 ring-transparent transition-all hover:ring-primary/30"
+              className="hover:ring-primary/30 ml-1 rounded-full ring-2 ring-transparent transition-all"
             >
               <Avatar className="size-9">
                 <AvatarFallback>AT</AvatarFallback>
@@ -178,7 +179,7 @@ export function Topbar({ onOpenMobileNav }: TopbarProps) {
               </Avatar>
               <div className="min-w-0">
                 <p className="truncate text-sm font-semibold">Ava Thompson</p>
-                <p className="truncate text-xs text-muted-foreground">
+                <p className="text-muted-foreground truncate text-xs">
                   ava@northwind.co
                 </p>
               </div>

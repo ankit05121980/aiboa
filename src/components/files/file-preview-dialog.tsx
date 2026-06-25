@@ -83,7 +83,7 @@ export function FilePreviewDialog({
               {[1, 2].map((p) => (
                 <div
                   key={p}
-                  className="mx-auto aspect-[1/1.3] w-full max-w-md rounded-lg border border-border bg-white p-8 shadow-soft"
+                  className="border-border shadow-soft mx-auto aspect-[1/1.3] w-full max-w-md rounded-lg border bg-white p-8"
                 >
                   <div className="h-3 w-1/3 rounded bg-slate-200" />
                   <div className="mt-5 space-y-2.5">
@@ -100,21 +100,21 @@ export function FilePreviewDialog({
               ))}
             </div>
           ) : (
-            <article className="prose-sm rounded-lg border border-border bg-card p-6">
+            <article className="prose-sm border-border bg-card rounded-lg border p-6">
               <h2 className="text-lg font-bold">Annual Strategy Brief</h2>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                This document outlines the strategic priorities for the upcoming
-                fiscal year, including market expansion, operational efficiency
-                and product investment.
+              <p className="text-muted-foreground mt-3 text-sm leading-relaxed">
+                This document outlines the strategic priorities for the upcoming fiscal
+                year, including market expansion, operational efficiency and product
+                investment.
               </p>
               <h3 className="mt-4 text-sm font-semibold">1. Executive overview</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+              <p className="text-muted-foreground mt-1.5 text-sm leading-relaxed">
                 Revenue grew 16.6% quarter over quarter, led by the North America
-                region. The leadership team recommends doubling down on the top
-                three performing product lines.
+                region. The leadership team recommends doubling down on the top three
+                performing product lines.
               </p>
               <h3 className="mt-4 text-sm font-semibold">2. Key initiatives</h3>
-              <ul className="mt-1.5 list-disc space-y-1 pl-5 text-sm text-muted-foreground">
+              <ul className="text-muted-foreground mt-1.5 list-disc space-y-1 pl-5 text-sm">
                 <li>Expand supplier base to reduce delivery risk.</li>
                 <li>Automate invoice reconciliation to cut overdue balances.</li>
                 <li>Invest in conversational analytics across all teams.</li>
@@ -123,8 +123,8 @@ export function FilePreviewDialog({
           )}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
-          <span className="text-xs text-muted-foreground">
+        <div className="border-border flex flex-wrap items-center justify-between gap-3 border-t pt-4">
+          <span className="text-muted-foreground text-xs">
             Uploaded by {file.owner} · v{file.version}
           </span>
           <div className="flex gap-2">

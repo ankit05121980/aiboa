@@ -12,10 +12,10 @@ export function Markdown({ children }: { children: string }) {
         components={{
           p: ({ children }) => <p className="mb-2 last:mb-0">{children}</p>,
           strong: ({ children }) => (
-            <strong className="font-semibold text-foreground">{children}</strong>
+            <strong className="text-foreground font-semibold">{children}</strong>
           ),
           h3: ({ children }) => (
-            <h3 className="mb-2 mt-1 text-base font-semibold">{children}</h3>
+            <h3 className="mt-1 mb-2 text-base font-semibold">{children}</h3>
           ),
           ul: ({ children }) => (
             <ul className="mb-2 ml-1 list-none space-y-1.5">{children}</ul>
@@ -35,33 +35,31 @@ export function Markdown({ children }: { children: string }) {
             const isBlock = className?.includes("language-");
             if (isBlock) {
               return (
-                <code className="block overflow-x-auto whitespace-pre rounded-xl border border-border bg-background-subtle p-3 font-mono text-xs text-foreground">
+                <code className="border-border bg-background-subtle text-foreground block overflow-x-auto rounded-xl border p-3 font-mono text-xs whitespace-pre">
                   {children}
                 </code>
               );
             }
             return (
-              <code className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-[13px] text-primary">
+              <code className="bg-muted text-primary rounded-md px-1.5 py-0.5 font-mono text-[13px]">
                 {children}
               </code>
             );
           },
           pre: ({ children }) => <pre className="mb-2">{children}</pre>,
           table: ({ children }) => (
-            <div className="my-2 overflow-x-auto rounded-xl border border-border">
+            <div className="border-border my-2 overflow-x-auto rounded-xl border">
               <table className="w-full text-sm">{children}</table>
             </div>
           ),
           thead: ({ children }) => (
-            <thead className="bg-muted/50 text-left text-muted-foreground">
+            <thead className="bg-muted/50 text-muted-foreground text-left">
               {children}
             </thead>
           ),
-          th: ({ children }) => (
-            <th className="px-3 py-2 font-semibold">{children}</th>
-          ),
+          th: ({ children }) => <th className="px-3 py-2 font-semibold">{children}</th>,
           td: ({ children }) => (
-            <td className="border-t border-border px-3 py-2">{children}</td>
+            <td className="border-border border-t px-3 py-2">{children}</td>
           ),
         }}
       >

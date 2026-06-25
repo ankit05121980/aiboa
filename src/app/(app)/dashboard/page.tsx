@@ -127,16 +127,16 @@ export default function DashboardPage() {
                 initial={{ opacity: 0, x: -8 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: i * 0.05 }}
-                className="flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-muted"
+                className="hover:bg-muted flex items-center gap-3 rounded-xl p-2 transition-colors"
               >
                 <FileTypeIcon type={file.type} size="sm" />
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-medium">{file.name}</p>
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-muted-foreground text-xs">
                     {fileTypeLabel(file.type)} · {formatBytes(file.size)}
                   </p>
                 </div>
-                <span className="text-xs text-muted-foreground">
+                <span className="text-muted-foreground text-xs">
                   {timeAgo(file.uploadedAt)}
                 </span>
               </motion.div>
@@ -156,21 +156,26 @@ export default function DashboardPage() {
           </CardHeader>
           <CardContent className="space-y-1">
             {recentQuestions.map((c, i) => (
-              <motion.div key={c.id} initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.05 }}>
+              <motion.div
+                key={c.id}
+                initial={{ opacity: 0, x: -8 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: i * 0.05 }}
+              >
                 <Link
                   href="/chat"
-                  className="flex items-start gap-3 rounded-xl p-2 transition-colors hover:bg-muted"
+                  className="hover:bg-muted flex items-start gap-3 rounded-xl p-2 transition-colors"
                 >
-                  <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
+                  <span className="bg-primary/10 text-primary mt-0.5 grid size-8 shrink-0 place-items-center rounded-lg">
                     <MessagesSquare className="size-4" />
                   </span>
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-medium">{c.title}</p>
-                    <p className="truncate text-xs text-muted-foreground">
+                    <p className="text-muted-foreground truncate text-xs">
                       {c.preview}
                     </p>
                   </div>
-                  <span className="text-xs text-muted-foreground">
+                  <span className="text-muted-foreground text-xs">
                     {timeAgo(c.updatedAt)}
                   </span>
                 </Link>
@@ -181,8 +186,8 @@ export default function DashboardPage() {
       </div>
 
       {/* Quick actions banner */}
-      <Card className="relative overflow-hidden border-none gradient-brand text-white">
-        <div className="absolute inset-0 bg-grid opacity-20" />
+      <Card className="gradient-brand relative overflow-hidden border-none text-white">
+        <div className="bg-grid absolute inset-0 opacity-20" />
         <CardContent className="relative flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center">
           <div>
             <h3 className="text-lg font-semibold">Generate an executive summary</h3>
@@ -191,7 +196,7 @@ export default function DashboardPage() {
             </p>
           </div>
           <div className="flex gap-2">
-            <Button className="bg-white text-primary hover:bg-white/90" asChild>
+            <Button className="text-primary bg-white hover:bg-white/90" asChild>
               <Link href="/reports">
                 <Download className="size-4" /> Generate report
               </Link>

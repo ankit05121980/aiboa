@@ -4,7 +4,6 @@ import { useCallback, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { CheckCircle2, CloudUpload, Loader2, X } from "lucide-react";
 import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { FileTypeIcon } from "@/components/dashboard/file-type-icon";
 import type { FileType } from "@/types";
@@ -133,22 +132,22 @@ export function UploadZone({ onComplete }: { onComplete?: (name: string) => void
         />
         <motion.div
           animate={dragging ? { y: -6 } : { y: 0 }}
-          className="relative grid size-16 place-items-center rounded-2xl gradient-brand text-white shadow-glow"
+          className="gradient-brand shadow-glow relative grid size-16 place-items-center rounded-2xl text-white"
         >
           <CloudUpload className="size-7" />
-          <span className="absolute inset-0 animate-ping rounded-2xl bg-primary/20" />
+          <span className="bg-primary/20 absolute inset-0 animate-ping rounded-2xl" />
         </motion.div>
         <h3 className="mt-5 text-base font-semibold">
           {dragging ? "Drop to upload" : "Drag & drop your files here"}
         </h3>
-        <p className="mt-1 text-sm text-muted-foreground">
-          or <span className="font-medium text-primary">browse</span> from your computer
+        <p className="text-muted-foreground mt-1 text-sm">
+          or <span className="text-primary font-medium">browse</span> from your computer
         </p>
-        <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs text-muted-foreground">
+        <div className="text-muted-foreground mt-4 flex flex-wrap items-center justify-center gap-2 text-xs">
           {["Excel", "CSV", "PDF", "Word"].map((f) => (
             <span
               key={f}
-              className="rounded-full border border-border bg-card px-2.5 py-1 font-medium"
+              className="border-border bg-card rounded-full border px-2.5 py-1 font-medium"
             >
               {f}
             </span>
@@ -171,22 +170,22 @@ export function UploadZone({ onComplete }: { onComplete?: (name: string) => void
                 layout
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="flex items-center gap-3 rounded-xl border border-border bg-card p-3"
+                className="border-border bg-card flex items-center gap-3 rounded-xl border p-3"
               >
                 <FileTypeIcon type={item.type} size="sm" />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
                     <p className="truncate text-sm font-medium">{item.name}</p>
-                    <span className="shrink-0 text-xs text-muted-foreground">
+                    <span className="text-muted-foreground shrink-0 text-xs">
                       {formatBytes(item.size)}
                     </span>
                   </div>
                   {item.status === "done" ? (
-                    <p className="mt-1 flex items-center gap-1 text-xs font-medium text-success">
+                    <p className="text-success mt-1 flex items-center gap-1 text-xs font-medium">
                       <CheckCircle2 className="size-3.5" /> Ready to query
                     </p>
                   ) : item.status === "processing" ? (
-                    <p className="mt-1 flex items-center gap-1.5 text-xs font-medium text-primary">
+                    <p className="text-primary mt-1 flex items-center gap-1.5 text-xs font-medium">
                       <Loader2 className="size-3.5 animate-spin" /> Processing &
                       indexing…
                     </p>

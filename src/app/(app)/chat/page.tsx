@@ -17,7 +17,10 @@ import {
 import { ChatMessage, TypingIndicator } from "@/components/chat/chat-message";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { conversations as seedConversations, suggestedPrompts } from "@/services/mock-data";
+import {
+  conversations as seedConversations,
+  suggestedPrompts,
+} from "@/services/mock-data";
 import { generateAnswer } from "@/services/ai-engine";
 import type { ChatMessage as ChatMessageType, Conversation } from "@/types";
 import { cn, timeAgo } from "@/lib/utils";
@@ -41,7 +44,10 @@ export default function ChatPage() {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
-    scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
+    scrollRef.current?.scrollTo({
+      top: scrollRef.current.scrollHeight,
+      behavior: "smooth",
+    });
   }, [messages, typing]);
 
   const send = (text: string) => {
@@ -103,7 +109,7 @@ export default function ChatPage() {
   return (
     <div className="flex h-[calc(100vh-8rem)] gap-4">
       {/* Conversation list */}
-      <aside className="hidden w-72 shrink-0 flex-col rounded-2xl border border-border bg-card lg:flex">
+      <aside className="border-border bg-card hidden w-72 shrink-0 flex-col rounded-2xl border lg:flex">
         <div className="p-3">
           <Button className="w-full" onClick={startNewChat}>
             <Plus className="size-4" /> New chat
@@ -111,15 +117,15 @@ export default function ChatPage() {
         </div>
         <div className="px-3">
           <div className="relative">
-            <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+            <Search className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2" />
             <input
               placeholder="Search chats…"
-              className="h-9 w-full rounded-lg border border-border bg-background pl-9 pr-3 text-sm outline-none focus:border-primary"
+              className="border-border bg-background focus:border-primary h-9 w-full rounded-lg border pr-3 pl-9 text-sm outline-none"
             />
           </div>
         </div>
         <div className="mt-3 flex-1 space-y-1 overflow-y-auto px-3 pb-3">
-          <p className="px-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+          <p className="text-muted-foreground px-2 pb-1 text-[11px] font-semibold tracking-wider uppercase">
             Recent
           </p>
           {conversations.map((c) => (
@@ -133,26 +139,28 @@ export default function ChatPage() {
             >
               <span className="flex items-center justify-between gap-2">
                 <span className="truncate text-sm font-medium">{c.title}</span>
-                <span className="shrink-0 text-[10px] text-muted-foreground">
+                <span className="text-muted-foreground shrink-0 text-[10px]">
                   {timeAgo(c.updatedAt)}
                 </span>
               </span>
-              <span className="truncate text-xs text-muted-foreground">{c.preview}</span>
+              <span className="text-muted-foreground truncate text-xs">
+                {c.preview}
+              </span>
             </button>
           ))}
         </div>
       </aside>
 
       {/* Chat thread */}
-      <div className="flex min-w-0 flex-1 flex-col rounded-2xl border border-border bg-card">
-        <div className="flex items-center justify-between border-b border-border px-5 py-3.5">
+      <div className="border-border bg-card flex min-w-0 flex-1 flex-col rounded-2xl border">
+        <div className="border-border flex items-center justify-between border-b px-5 py-3.5">
           <div className="flex items-center gap-2.5">
-            <span className="grid size-8 place-items-center rounded-lg gradient-brand text-white">
+            <span className="gradient-brand grid size-8 place-items-center rounded-lg text-white">
               <Sparkles className="size-4" />
             </span>
             <div>
               <p className="text-sm font-semibold">InsightOS Assistant</p>
-              <p className="text-xs text-success">● Online · analysing 8 documents</p>
+              <p className="text-success text-xs">● Online · analysing 8 documents</p>
             </div>
           </div>
           <Badge variant="accent">GPT-class engine</Badge>
@@ -164,14 +172,14 @@ export default function ChatPage() {
               <motion.div
                 initial={{ scale: 0.8, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
-                className="relative grid size-16 place-items-center rounded-2xl gradient-brand text-white shadow-glow"
+                className="gradient-brand shadow-glow relative grid size-16 place-items-center rounded-2xl text-white"
               >
                 <Sparkles className="size-7" />
               </motion.div>
               <h2 className="mt-5 text-xl font-bold">Ask your business anything</h2>
-              <p className="mt-1.5 max-w-md text-sm text-muted-foreground">
-                I&apos;ve analysed your documents. Ask about sales, suppliers,
-                invoices, trends or generate a report.
+              <p className="text-muted-foreground mt-1.5 max-w-md text-sm">
+                I&apos;ve analysed your documents. Ask about sales, suppliers, invoices,
+                trends or generate a report.
               </p>
               <div className="mt-7 grid w-full max-w-2xl gap-2.5 sm:grid-cols-2">
                 {suggestedPrompts.map((prompt, i) => {
@@ -183,9 +191,9 @@ export default function ChatPage() {
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: i * 0.06 }}
                       onClick={() => send(prompt)}
-                      className="group flex items-center gap-3 rounded-xl border border-border bg-background p-3.5 text-left transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-soft"
+                      className="group border-border bg-background hover:border-primary/40 hover:shadow-soft flex items-center gap-3 rounded-xl border p-3.5 text-left transition-all hover:-translate-y-0.5"
                     >
-                      <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
+                      <span className="bg-primary/10 text-primary grid size-9 shrink-0 place-items-center rounded-lg">
                         <Icon className="size-4" />
                       </span>
                       <span className="text-sm font-medium">{prompt}</span>
@@ -205,9 +213,14 @@ export default function ChatPage() {
         </div>
 
         {/* Composer */}
-        <div className="border-t border-border p-3 sm:p-4">
-          <div className="flex items-end gap-2 rounded-2xl border border-border bg-background p-2 transition-colors focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20">
-            <Button variant="ghost" size="icon" className="shrink-0" aria-label="Attach">
+        <div className="border-border border-t p-3 sm:p-4">
+          <div className="border-border bg-background focus-within:border-primary focus-within:ring-primary/20 flex items-end gap-2 rounded-2xl border p-2 transition-colors focus-within:ring-2">
+            <Button
+              variant="ghost"
+              size="icon"
+              className="shrink-0"
+              aria-label="Attach"
+            >
               <Paperclip className="size-4" />
             </Button>
             <textarea
@@ -222,7 +235,7 @@ export default function ChatPage() {
               }}
               rows={1}
               placeholder="Ask about your data… (e.g. which invoices are overdue?)"
-              className="max-h-32 flex-1 resize-none bg-transparent py-2 text-sm outline-none placeholder:text-muted-foreground"
+              className="placeholder:text-muted-foreground max-h-32 flex-1 resize-none bg-transparent py-2 text-sm outline-none"
             />
             <Button
               size="icon"
@@ -234,8 +247,9 @@ export default function ChatPage() {
               <ArrowUp className="size-4" />
             </Button>
           </div>
-          <p className="mt-2 text-center text-[11px] text-muted-foreground">
-            InsightOS can make mistakes. Verify important figures against source documents.
+          <p className="text-muted-foreground mt-2 text-center text-[11px]">
+            InsightOS can make mistakes. Verify important figures against source
+            documents.
           </p>
         </div>
       </div>

@@ -26,12 +26,12 @@ export function Logo({
     <span className={cn("group flex items-center gap-2.5", className)}>
       <span
         className={cn(
-          "relative grid place-items-center gradient-brand text-white shadow-glow transition-transform duration-300 group-hover:scale-105",
+          "gradient-brand shadow-glow relative grid place-items-center text-white transition-transform duration-300 group-hover:scale-105",
           s.box
         )}
       >
         <span className={cn("font-bold", s.icon)}>iO</span>
-        <span className="absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-white/20" />
+        <span className="absolute inset-0 rounded-[inherit] ring-1 ring-white/20 ring-inset" />
       </span>
       {showWordmark && (
         <span className={cn("font-semibold tracking-tight", s.text)}>

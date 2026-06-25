@@ -59,7 +59,14 @@ export function AreaTrend({
       <AreaChart data={data} margin={{ top: 10, right: 8, left: -16, bottom: 0 }}>
         <defs>
           {series.map((s) => (
-            <linearGradient key={s.key} id={`area-${s.key}`} x1="0" y1="0" x2="0" y2="1">
+            <linearGradient
+              key={s.key}
+              id={`area-${s.key}`}
+              x1="0"
+              y1="0"
+              x2="0"
+              y2="1"
+            >
               <stop offset="5%" stopColor={s.color} stopOpacity={0.35} />
               <stop offset="95%" stopColor={s.color} stopOpacity={0} />
             </linearGradient>
@@ -159,12 +166,7 @@ export function BarSeries({
         {vertical ? (
           <>
             <XAxis type="number" {...axisProps} />
-            <YAxis
-              type="category"
-              dataKey={categoryKey}
-              {...axisProps}
-              width={120}
-            />
+            <YAxis type="category" dataKey={categoryKey} {...axisProps} width={120} />
           </>
         ) : (
           <>
@@ -227,7 +229,7 @@ export function DonutSeries({
             iconType="circle"
             iconSize={9}
             formatter={(value) => (
-              <span className="text-xs text-muted-foreground">{value}</span>
+              <span className="text-muted-foreground text-xs">{value}</span>
             )}
           />
         )}

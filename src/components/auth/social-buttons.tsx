@@ -51,9 +51,7 @@ export function SocialButtons() {
       <Button
         variant="secondary"
         type="button"
-        onClick={() =>
-          toast.info("Microsoft SSO is a placeholder in this preview.")
-        }
+        onClick={() => toast.info("Microsoft SSO is a placeholder in this preview.")}
       >
         <MicrosoftIcon /> Microsoft
       </Button>

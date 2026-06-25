@@ -49,7 +49,7 @@ export default function SignupPage() {
     >
       <div className="space-y-2 text-center lg:text-left">
         <h1 className="text-2xl font-bold tracking-tight">Create your account</h1>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-muted-foreground text-sm">
           Start free. No credit card required.
         </p>
       </div>
@@ -58,10 +58,10 @@ export default function SignupPage() {
         <SocialButtons />
       </div>
 
-      <div className="my-6 flex items-center gap-3 text-xs text-muted-foreground">
-        <span className="h-px flex-1 bg-border" />
+      <div className="text-muted-foreground my-6 flex items-center gap-3 text-xs">
+        <span className="bg-border h-px flex-1" />
         or sign up with email
-        <span className="h-px flex-1 bg-border" />
+        <span className="bg-border h-px flex-1" />
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4">
@@ -94,10 +94,14 @@ export default function SignupPage() {
             <button
               type="button"
               onClick={() => setShowPassword((v) => !v)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+              className="text-muted-foreground hover:text-foreground absolute top-1/2 right-3 -translate-y-1/2"
               aria-label={showPassword ? "Hide password" : "Show password"}
             >
-              {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+              {showPassword ? (
+                <EyeOff className="size-4" />
+              ) : (
+                <Eye className="size-4" />
+              )}
             </button>
           </div>
           {password && (
@@ -124,11 +128,11 @@ export default function SignupPage() {
           )}
         </div>
 
-        <label className="flex items-start gap-2 text-sm text-muted-foreground">
+        <label className="text-muted-foreground flex items-start gap-2 text-sm">
           <input
             type="checkbox"
             required
-            className="mt-0.5 size-4 rounded border-border accent-[#4F46E5]"
+            className="border-border mt-0.5 size-4 rounded accent-[#4F46E5]"
           />
           <span>
             I agree to the{" "}
@@ -153,17 +157,21 @@ export default function SignupPage() {
         </Button>
       </form>
 
-      <div className={cn("mt-5 flex flex-wrap gap-x-4 gap-y-2 text-xs text-muted-foreground")}>
+      <div
+        className={cn(
+          "text-muted-foreground mt-5 flex flex-wrap gap-x-4 gap-y-2 text-xs"
+        )}
+      >
         {["14-day Pro trial", "Cancel anytime", "No credit card"].map((perk) => (
           <span key={perk} className="flex items-center gap-1">
-            <Check className="size-3.5 text-success" /> {perk}
+            <Check className="text-success size-3.5" /> {perk}
           </span>
         ))}
       </div>
 
-      <p className="mt-6 text-center text-sm text-muted-foreground">
+      <p className="text-muted-foreground mt-6 text-center text-sm">
         Already have an account?{" "}
-        <Link href="/login" className="font-medium text-primary hover:underline">
+        <Link href="/login" className="text-primary font-medium hover:underline">
           Sign in
         </Link>
       </p>

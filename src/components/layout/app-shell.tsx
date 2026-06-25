@@ -15,9 +15,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  // Persist the collapse preference between visits.
+  // Persist the collapse preference between visits. localStorage is only
+  // available on the client, so this must run in an effect after hydration.
   useEffect(() => {
     const stored = localStorage.getItem("insightos:sidebar-collapsed");
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (stored) setCollapsed(stored === "true");
   }, []);
 
@@ -29,10 +31,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   };
 
   // Close the mobile drawer whenever the route changes.
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => setMobileOpen(false), [pathname]);
 
   return (
-    <div className="flex h-screen overflow-hidden bg-background">
+    <div className="bg-background flex h-screen overflow-hidden">
       {/* Desktop sidebar */}
       <div className="hidden lg:block">
         <Sidebar collapsed={collapsed} onToggleCollapse={toggleCollapse} />

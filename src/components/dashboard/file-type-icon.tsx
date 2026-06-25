@@ -27,7 +27,11 @@ export function FileTypeIcon({
 }) {
   const { icon: Icon, color } = config[type];
   const dims =
-    size === "sm" ? "size-8 rounded-lg" : size === "lg" ? "size-12 rounded-xl" : "size-10 rounded-xl";
+    size === "sm"
+      ? "size-8 rounded-lg"
+      : size === "lg"
+        ? "size-12 rounded-xl"
+        : "size-10 rounded-xl";
   const iconDims = size === "sm" ? "size-4" : size === "lg" ? "size-6" : "size-5";
   return (
     <span

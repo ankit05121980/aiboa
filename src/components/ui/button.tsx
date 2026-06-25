@@ -14,8 +14,7 @@ const buttonVariants = cva(
           "gradient-brand text-white shadow-soft hover:shadow-glow hover:brightness-110",
         secondary:
           "bg-card text-card-foreground border border-border shadow-soft hover:bg-muted",
-        outline:
-          "border border-border bg-transparent hover:bg-muted text-foreground",
+        outline: "border border-border bg-transparent hover:bg-muted text-foreground",
         ghost: "hover:bg-muted text-foreground",
         subtle: "bg-muted text-foreground hover:bg-muted/70",
         danger: "bg-danger text-white shadow-soft hover:brightness-110",
@@ -39,7 +38,8 @@ const buttonVariants = cva(
 );
 
 export interface ButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
+  extends
+    React.ButtonHTMLAttributes<HTMLButtonElement>,
     VariantProps<typeof buttonVariants> {
   asChild?: boolean;
 }

@@ -11,18 +11,18 @@ const fileBadges = ["Excel", "CSV", "PDF", "Word"];
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden px-4 pb-16 pt-32 sm:pt-40">
+    <section className="relative overflow-hidden px-4 pt-32 pb-16 sm:pt-40">
       <GradientOrbs />
-      <div className="absolute inset-0 -z-10 bg-grid opacity-[0.4] [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]" />
+      <div className="bg-grid absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)] opacity-[0.4]" />
 
       <div className="mx-auto max-w-3xl text-center">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-3.5 py-1.5 text-sm text-muted-foreground shadow-soft backdrop-blur"
+          className="border-border bg-card/60 text-muted-foreground shadow-soft inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm backdrop-blur"
         >
-          <span className="flex items-center gap-1 font-medium text-primary">
+          <span className="text-primary flex items-center gap-1 font-medium">
             <Sparkles className="size-3.5" /> New
           </span>
           AI business operations assistant
@@ -32,7 +32,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.05 }}
-          className="text-balance mt-6 text-4xl font-bold tracking-tight sm:text-6xl"
+          className="mt-6 text-4xl font-bold tracking-tight text-balance sm:text-6xl"
         >
           Your business data has answers.{" "}
           <span className="gradient-brand-text">AI helps you find them.</span>
@@ -42,11 +42,10 @@ export function Hero() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.12 }}
-          className="text-balance mx-auto mt-6 max-w-xl text-lg text-muted-foreground"
+          className="text-muted-foreground mx-auto mt-6 max-w-xl text-lg text-balance"
         >
-          Upload Excel, CSV, PDF or Word files and instantly ask questions in
-          plain English. InsightOS turns scattered documents into conversational
-          analytics.
+          Upload Excel, CSV, PDF or Word files and instantly ask questions in plain
+          English. InsightOS turns scattered documents into conversational analytics.
         </motion.p>
 
         <motion.div
@@ -71,13 +70,13 @@ export function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.28 }}
-          className="mt-6 flex flex-wrap items-center justify-center gap-2 text-xs text-muted-foreground"
+          className="text-muted-foreground mt-6 flex flex-wrap items-center justify-center gap-2 text-xs"
         >
           <span>Works with</span>
           {fileBadges.map((b) => (
             <span
               key={b}
-              className="rounded-full border border-border bg-card px-2.5 py-1 font-medium text-foreground"
+              className="border-border bg-card text-foreground rounded-full border px-2.5 py-1 font-medium"
             >
               {b}
             </span>

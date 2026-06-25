@@ -37,15 +37,13 @@ function SectionHeading({
 }) {
   return (
     <div className="mx-auto max-w-2xl text-center">
-      <span className="text-sm font-semibold uppercase tracking-wider gradient-brand-text">
+      <span className="gradient-brand-text text-sm font-semibold tracking-wider uppercase">
         {eyebrow}
       </span>
-      <h2 className="text-balance mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
+      <h2 className="mt-3 text-3xl font-bold tracking-tight text-balance sm:text-4xl">
         {title}
       </h2>
-      <p className="text-balance mt-4 text-lg text-muted-foreground">
-        {description}
-      </p>
+      <p className="text-muted-foreground mt-4 text-lg text-balance">{description}</p>
     </div>
   );
 }
@@ -108,9 +106,9 @@ export function Features() {
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {features.map((feature, i) => (
             <Reveal key={feature.title} delay={i * 0.06}>
-              <div className="group h-full rounded-2xl border border-border bg-card p-6 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-glow">
+              <div className="group border-border bg-card shadow-soft hover:shadow-glow h-full rounded-2xl border p-6 transition-all duration-300 hover:-translate-y-1">
                 <div
-                  className="grid size-12 place-items-center rounded-xl text-white shadow-soft transition-transform duration-300 group-hover:scale-110"
+                  className="shadow-soft grid size-12 place-items-center rounded-xl text-white transition-transform duration-300 group-hover:scale-110"
                   style={{
                     backgroundImage: `linear-gradient(135deg, ${feature.accent}, ${feature.accent}cc)`,
                   }}
@@ -118,7 +116,7 @@ export function Features() {
                   <feature.icon className="size-6" />
                 </div>
                 <h3 className="mt-5 text-lg font-semibold">{feature.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
                   {feature.description}
                 </p>
               </div>
@@ -155,7 +153,7 @@ const steps = [
 export function HowItWorks() {
   return (
     <section id="how" className="relative px-4 py-24">
-      <div className="absolute inset-0 -z-10 bg-dots opacity-60 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
+      <div className="bg-dots absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)] opacity-60" />
       <div className="mx-auto max-w-6xl">
         <SectionHeading
           eyebrow="How it works"
@@ -165,15 +163,15 @@ export function HowItWorks() {
         <div className="relative mt-14 grid gap-6 md:grid-cols-3">
           {steps.map((step, i) => (
             <Reveal key={step.title} delay={i * 0.1}>
-              <div className="relative h-full rounded-2xl border border-border bg-card p-7 shadow-soft">
-                <span className="absolute right-6 top-6 text-5xl font-bold text-muted/60">
+              <div className="border-border bg-card shadow-soft relative h-full rounded-2xl border p-7">
+                <span className="text-muted/60 absolute top-6 right-6 text-5xl font-bold">
                   {i + 1}
                 </span>
-                <div className="grid size-12 place-items-center rounded-xl gradient-brand text-white shadow-glow">
+                <div className="gradient-brand shadow-glow grid size-12 place-items-center rounded-xl text-white">
                   <step.icon className="size-6" />
                 </div>
                 <h3 className="mt-5 text-lg font-semibold">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
                   {step.description}
                 </p>
               </div>
@@ -200,13 +198,13 @@ export function Security() {
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <Reveal>
             <div>
-              <span className="text-sm font-semibold uppercase tracking-wider gradient-brand-text">
+              <span className="gradient-brand-text text-sm font-semibold tracking-wider uppercase">
                 Enterprise security
               </span>
-              <h2 className="text-balance mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
+              <h2 className="mt-3 text-3xl font-bold tracking-tight text-balance sm:text-4xl">
                 Bank-grade security, built for the enterprise
               </h2>
-              <p className="mt-4 text-lg text-muted-foreground">
+              <p className="text-muted-foreground mt-4 text-lg">
                 Your data never trains public models. InsightOS is engineered with
                 encryption, granular access controls and full auditability so your
                 security team can say yes.
@@ -215,9 +213,9 @@ export function Security() {
                 {enterpriseExtras.map((item) => (
                   <div
                     key={item.label}
-                    className="flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-3"
+                    className="border-border bg-card flex items-center gap-3 rounded-xl border px-4 py-3"
                   >
-                    <item.icon className="size-5 text-primary" />
+                    <item.icon className="text-primary size-5" />
                     <span className="text-sm font-medium">{item.label}</span>
                   </div>
                 ))}
@@ -228,10 +226,10 @@ export function Security() {
           <div className="grid gap-4 sm:grid-cols-2">
             {securityFeatures.map((feature, i) => (
               <Reveal key={feature.title} delay={i * 0.08}>
-                <div className="h-full rounded-2xl border border-border bg-card p-6 shadow-soft">
-                  <ShieldCheck className="size-7 text-success" />
+                <div className="border-border bg-card shadow-soft h-full rounded-2xl border p-6">
+                  <ShieldCheck className="text-success size-7" />
                   <h3 className="mt-4 font-semibold">{feature.title}</h3>
-                  <p className="mt-1.5 text-sm text-muted-foreground">
+                  <p className="text-muted-foreground mt-1.5 text-sm">
                     {feature.description}
                   </p>
                 </div>
@@ -278,13 +276,13 @@ export function Testimonials() {
         <div className="mt-14 grid gap-5 md:grid-cols-3">
           {testimonials.map((t, i) => (
             <Reveal key={t.name} delay={i * 0.08}>
-              <figure className="flex h-full flex-col rounded-2xl border border-border bg-card p-6 shadow-soft">
-                <div className="mb-4 flex gap-0.5 text-warning">
+              <figure className="border-border bg-card shadow-soft flex h-full flex-col rounded-2xl border p-6">
+                <div className="text-warning mb-4 flex gap-0.5">
                   {Array.from({ length: 5 }).map((_, s) => (
                     <span key={s}>★</span>
                   ))}
                 </div>
-                <blockquote className="flex-1 text-sm leading-relaxed text-foreground">
+                <blockquote className="text-foreground flex-1 text-sm leading-relaxed">
                   “{t.quote}”
                 </blockquote>
                 <figcaption className="mt-6 flex items-center gap-3">
@@ -298,7 +296,7 @@ export function Testimonials() {
                   </Avatar>
                   <div>
                     <p className="text-sm font-semibold">{t.name}</p>
-                    <p className="text-xs text-muted-foreground">{t.role}</p>
+                    <p className="text-muted-foreground text-xs">{t.role}</p>
                   </div>
                 </figcaption>
               </figure>
@@ -368,21 +366,21 @@ export function FinalCTA() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="relative overflow-hidden rounded-3xl gradient-brand px-8 py-16 text-center shadow-glow"
+          className="gradient-brand shadow-glow relative overflow-hidden rounded-3xl px-8 py-16 text-center"
         >
-          <div className="absolute inset-0 bg-grid opacity-20" />
+          <div className="bg-grid absolute inset-0 opacity-20" />
           <div className="relative">
-            <h2 className="text-balance text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            <h2 className="text-3xl font-bold tracking-tight text-balance text-white sm:text-4xl">
               Ask your business anything.
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-white/85">
-              Join thousands of teams turning documents into decisions with
-              InsightOS. Start free — no credit card required.
+              Join thousands of teams turning documents into decisions with InsightOS.
+              Start free — no credit card required.
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <a
                 href="/signup"
-                className="inline-flex h-12 items-center justify-center rounded-xl bg-white px-7 text-sm font-semibold text-primary shadow-soft transition-transform hover:scale-105"
+                className="text-primary shadow-soft inline-flex h-12 items-center justify-center rounded-xl bg-white px-7 text-sm font-semibold transition-transform hover:scale-105"
               >
                 Start Free
               </a>

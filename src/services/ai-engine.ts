@@ -14,7 +14,9 @@ import {
  * preview it pattern-matches the question and returns a rich, on-brand answer
  * with markdown plus an optional chart or table payload.
  */
-export function generateAnswer(prompt: string): Omit<ChatMessage, "id" | "createdAt" | "role"> {
+export function generateAnswer(
+  prompt: string
+): Omit<ChatMessage, "id" | "createdAt" | "role"> {
   const q = prompt.toLowerCase();
 
   if (q.includes("top") && (q.includes("product") || q.includes("selling"))) {

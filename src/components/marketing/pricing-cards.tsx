@@ -27,9 +27,9 @@ export function PricingCards({ ctaHref = "/signup", currentPlan }: PricingCardsP
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.5, delay: i * 0.08 }}
             className={cn(
-              "relative flex flex-col rounded-2xl border bg-card p-6 shadow-soft transition-all duration-300 hover:-translate-y-1",
+              "bg-card shadow-soft relative flex flex-col rounded-2xl border p-6 transition-all duration-300 hover:-translate-y-1",
               plan.highlighted
-                ? "border-primary/40 shadow-glow ring-1 ring-primary/20"
+                ? "border-primary/40 shadow-glow ring-primary/20 ring-1"
                 : "border-border"
             )}
           >
@@ -43,7 +43,7 @@ export function PricingCards({ ctaHref = "/signup", currentPlan }: PricingCardsP
 
             <div className="space-y-1">
               <h3 className="text-lg font-semibold">{plan.name}</h3>
-              <p className="text-sm text-muted-foreground">{plan.description}</p>
+              <p className="text-muted-foreground text-sm">{plan.description}</p>
             </div>
 
             <div className="mt-5 flex items-end gap-1">
@@ -52,14 +52,12 @@ export function PricingCards({ ctaHref = "/signup", currentPlan }: PricingCardsP
                   <span className="text-4xl font-bold tracking-tight">
                     ${plan.price}
                   </span>
-                  <span className="pb-1 text-sm text-muted-foreground">
+                  <span className="text-muted-foreground pb-1 text-sm">
                     {plan.cadence}
                   </span>
                 </>
               ) : (
-                <span className="text-4xl font-bold tracking-tight">
-                  {plan.price}
-                </span>
+                <span className="text-4xl font-bold tracking-tight">{plan.price}</span>
               )}
             </div>
 
@@ -79,7 +77,7 @@ export function PricingCards({ ctaHref = "/signup", currentPlan }: PricingCardsP
             <ul className="mt-6 space-y-3 text-sm">
               {plan.features.map((feature) => (
                 <li key={feature} className="flex items-start gap-2.5">
-                  <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-success/15 text-success">
+                  <span className="bg-success/15 text-success mt-0.5 grid size-5 shrink-0 place-items-center rounded-full">
                     <Check className="size-3" />
                   </span>
                   <span className="text-muted-foreground">{feature}</span>

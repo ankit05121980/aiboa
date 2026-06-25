@@ -36,15 +36,13 @@ export default function ForgotPasswordPage() {
             animate={{ opacity: 1, scale: 1 }}
             className="text-center lg:text-left"
           >
-            <div className="mx-auto grid size-14 place-items-center rounded-2xl bg-success/15 text-success lg:mx-0">
+            <div className="bg-success/15 text-success mx-auto grid size-14 place-items-center rounded-2xl lg:mx-0">
               <MailCheck className="size-7" />
             </div>
-            <h1 className="mt-6 text-2xl font-bold tracking-tight">
-              Check your inbox
-            </h1>
-            <p className="mt-2 text-sm text-muted-foreground">
+            <h1 className="mt-6 text-2xl font-bold tracking-tight">Check your inbox</h1>
+            <p className="text-muted-foreground mt-2 text-sm">
               We&apos;ve sent a password reset link to{" "}
-              <span className="font-medium text-foreground">
+              <span className="text-foreground font-medium">
                 {email || "your email"}
               </span>
               . The link expires in 30 minutes.
@@ -56,7 +54,7 @@ export default function ForgotPasswordPage() {
             </Button>
             <button
               onClick={() => setSent(false)}
-              className="mt-4 w-full text-sm text-muted-foreground hover:text-foreground"
+              className="text-muted-foreground hover:text-foreground mt-4 w-full text-sm"
             >
               Didn&apos;t get it? Resend email
             </button>
@@ -69,10 +67,8 @@ export default function ForgotPasswordPage() {
             exit={{ opacity: 0 }}
           >
             <div className="space-y-2 text-center lg:text-left">
-              <h1 className="text-2xl font-bold tracking-tight">
-                Reset your password
-              </h1>
-              <p className="text-sm text-muted-foreground">
+              <h1 className="text-2xl font-bold tracking-tight">Reset your password</h1>
+              <p className="text-muted-foreground text-sm">
                 Enter your email and we&apos;ll send you a reset link.
               </p>
             </div>
@@ -102,7 +98,7 @@ export default function ForgotPasswordPage() {
 
             <Link
               href="/login"
-              className="mt-6 flex items-center justify-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground"
+              className="text-muted-foreground hover:text-foreground mt-6 flex items-center justify-center gap-1.5 text-sm font-medium"
             >
               <ArrowLeft className="size-4" /> Back to sign in
             </Link>

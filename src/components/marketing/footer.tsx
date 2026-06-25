@@ -22,12 +22,12 @@ const columns = [
 
 export function MarketingFooter() {
   return (
-    <footer className="border-t border-border px-4 py-16">
+    <footer className="border-border border-t px-4 py-16">
       <div className="mx-auto max-w-6xl">
         <div className="grid gap-10 lg:grid-cols-5">
           <div className="lg:col-span-1">
             <Logo />
-            <p className="mt-4 max-w-xs text-sm text-muted-foreground">
+            <p className="text-muted-foreground mt-4 max-w-xs text-sm">
               The AI business operations assistant. Ask your business anything.
             </p>
           </div>
@@ -39,7 +39,7 @@ export function MarketingFooter() {
                   <li key={link}>
                     <Link
                       href="#"
-                      className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                      className="text-muted-foreground hover:text-foreground text-sm transition-colors"
                     >
                       {link}
                     </Link>
@@ -49,11 +49,11 @@ export function MarketingFooter() {
             </div>
           ))}
         </div>
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-border pt-8 sm:flex-row">
-          <p className="text-sm text-muted-foreground">
+        <div className="border-border mt-12 flex flex-col items-center justify-between gap-4 border-t pt-8 sm:flex-row">
+          <p className="text-muted-foreground text-sm">
             © {new Date().getFullYear()} InsightOS. All rights reserved.
           </p>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-muted-foreground text-sm">
             Made for teams who love their data.
           </p>
         </div>

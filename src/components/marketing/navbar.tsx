@@ -43,7 +43,7 @@ export function MarketingNavbar() {
             <Link
               key={link.href}
               href={link.href}
-              className="rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              className="text-muted-foreground hover:bg-muted hover:text-foreground rounded-lg px-3 py-2 text-sm font-medium transition-colors"
             >
               {link.label}
             </Link>
@@ -78,13 +78,13 @@ export function MarketingNavbar() {
             exit={{ opacity: 0, y: -8 }}
             className="mx-auto mt-2 max-w-6xl px-4 md:hidden"
           >
-            <div className="glass-strong space-y-1 rounded-2xl border border-border p-3 shadow-soft">
+            <div className="glass-strong border-border shadow-soft space-y-1 rounded-2xl border p-3">
               {links.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="block rounded-lg px-3 py-2.5 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
+                  className="text-muted-foreground hover:bg-muted hover:text-foreground block rounded-lg px-3 py-2.5 text-sm font-medium"
                 >
                   {link.label}
                 </Link>

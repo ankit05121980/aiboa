@@ -39,7 +39,10 @@ import { businessFiles } from "@/services/mock-data";
 import type { BusinessFile, FileStatus } from "@/types";
 import { cn, formatBytes, timeAgo } from "@/lib/utils";
 
-const statusStyles: Record<FileStatus, { variant: "success" | "warning" | "danger"; label: string }> = {
+const statusStyles: Record<
+  FileStatus,
+  { variant: "success" | "warning" | "danger"; label: string }
+> = {
   ready: { variant: "success", label: "Ready" },
   processing: { variant: "warning", label: "Processing" },
   failed: { variant: "danger", label: "Failed" },
@@ -77,7 +80,7 @@ export default function FilesPage() {
       {/* Toolbar */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative max-w-sm flex-1">
-          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Search className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2" />
           <Input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -98,7 +101,7 @@ export default function FilesPage() {
               <SelectItem value="docx">Word</SelectItem>
             </SelectContent>
           </Select>
-          <div className="flex rounded-xl border border-border p-0.5">
+          <div className="border-border flex rounded-xl border p-0.5">
             <button
               onClick={() => setView("grid")}
               className={cn(
@@ -133,14 +136,14 @@ export default function FilesPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.04 }}
             >
-              <Card className="group relative cursor-pointer p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-glow">
+              <Card className="group hover:shadow-glow relative cursor-pointer p-5 transition-all duration-300 hover:-translate-y-1">
                 <div className="flex items-start justify-between">
                   <button onClick={() => openPreview(file)}>
                     <FileTypeIcon type={file.type} size="lg" />
                   </button>
                   <div className="flex items-center gap-1">
                     {file.favorite && (
-                      <Star className="size-4 fill-warning text-warning" />
+                      <Star className="fill-warning text-warning size-4" />
                     )}
                     <FileActions file={file} onPreview={() => openPreview(file)} />
                   </div>
@@ -150,7 +153,7 @@ export default function FilesPage() {
                   className="mt-4 block w-full text-left"
                 >
                   <p className="truncate font-medium">{file.name}</p>
-                  <p className="mt-0.5 text-xs text-muted-foreground">
+                  <p className="text-muted-foreground mt-0.5 text-xs">
                     {file.folder} · {formatBytes(file.size)}
                   </p>
                 </button>
@@ -158,7 +161,7 @@ export default function FilesPage() {
                   <Badge variant={statusStyles[file.status].variant}>
                     {statusStyles[file.status].label}
                   </Badge>
-                  <span className="text-xs text-muted-foreground">
+                  <span className="text-muted-foreground text-xs">
                     {timeAgo(file.uploadedAt)}
                   </span>
                 </div>
@@ -171,7 +174,7 @@ export default function FilesPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-border bg-muted/40 text-left text-muted-foreground">
+                <tr className="border-border bg-muted/40 text-muted-foreground border-b text-left">
                   <th className="px-5 py-3 font-semibold">Name</th>
                   <th className="px-5 py-3 font-semibold">Type</th>
                   <th className="px-5 py-3 font-semibold">Size</th>
@@ -185,7 +188,7 @@ export default function FilesPage() {
                 {filtered.map((file) => (
                   <tr
                     key={file.id}
-                    className="border-b border-border transition-colors last:border-0 hover:bg-muted/30"
+                    className="border-border hover:bg-muted/30 border-b transition-colors last:border-0"
                   >
                     <td className="px-5 py-3">
                       <button
@@ -196,18 +199,18 @@ export default function FilesPage() {
                         <span className="flex items-center gap-1.5 font-medium">
                           {file.name}
                           {file.encrypted && (
-                            <Lock className="size-3 text-muted-foreground" />
+                            <Lock className="text-muted-foreground size-3" />
                           )}
                         </span>
                       </button>
                     </td>
-                    <td className="px-5 py-3 text-muted-foreground">
+                    <td className="text-muted-foreground px-5 py-3">
                       {fileTypeLabel(file.type)}
                     </td>
-                    <td className="px-5 py-3 text-muted-foreground">
+                    <td className="text-muted-foreground px-5 py-3">
                       {formatBytes(file.size)}
                     </td>
-                    <td className="px-5 py-3 text-muted-foreground">
+                    <td className="text-muted-foreground px-5 py-3">
                       {file.rows?.toLocaleString() ?? `${file.pages}p`}
                     </td>
                     <td className="px-5 py-3">
@@ -215,7 +218,7 @@ export default function FilesPage() {
                         {statusStyles[file.status].label}
                       </Badge>
                     </td>
-                    <td className="px-5 py-3 text-muted-foreground">
+                    <td className="text-muted-foreground px-5 py-3">
                       {timeAgo(file.uploadedAt)}
                     </td>
                     <td className="px-5 py-3 text-right">
@@ -234,12 +237,7 @@ export default function FilesPage() {
   );
 }
 
-function FileActions({
-  onPreview,
-}: {
-  file: BusinessFile;
-  onPreview: () => void;
-}) {
+function FileActions({ onPreview }: { file: BusinessFile; onPreview: () => void }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>

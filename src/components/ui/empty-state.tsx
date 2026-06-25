@@ -26,20 +26,18 @@ export function EmptyState({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
       className={cn(
-        "flex flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-card/50 px-6 py-16 text-center",
+        "border-border bg-card/50 flex flex-col items-center justify-center rounded-2xl border border-dashed px-6 py-16 text-center",
         className
       )}
     >
       <div className="relative mb-5">
-        <div className="absolute inset-0 rounded-2xl bg-primary/20 blur-xl" />
-        <div className="relative grid h-16 w-16 place-items-center rounded-2xl border border-border bg-card shadow-soft">
-          <Icon className="size-7 text-primary" />
+        <div className="bg-primary/20 absolute inset-0 rounded-2xl blur-xl" />
+        <div className="border-border bg-card shadow-soft relative grid h-16 w-16 place-items-center rounded-2xl border">
+          <Icon className="text-primary size-7" />
         </div>
       </div>
       <h3 className="text-lg font-semibold">{title}</h3>
-      <p className="mt-1.5 max-w-sm text-sm text-muted-foreground">
-        {description}
-      </p>
+      <p className="text-muted-foreground mt-1.5 max-w-sm text-sm">{description}</p>
       {action && <div className="mt-6">{action}</div>}
     </motion.div>
   );

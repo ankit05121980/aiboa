@@ -27,8 +27,7 @@ export function Sidebar({ collapsed, onToggleCollapse, onNavigate }: SidebarProp
   const pathname = usePathname();
 
   const renderItem = (item: NavItem) => {
-    const active =
-      pathname === item.href || pathname.startsWith(`${item.href}/`);
+    const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
     const link = (
       <Link
         key={item.href}
@@ -45,7 +44,7 @@ export function Sidebar({ collapsed, onToggleCollapse, onNavigate }: SidebarProp
         {active && (
           <motion.span
             layoutId="sidebar-active"
-            className="absolute left-0 h-6 w-1 rounded-r-full gradient-brand"
+            className="gradient-brand absolute left-0 h-6 w-1 rounded-r-full"
           />
         )}
         <item.icon className="size-5 shrink-0" />
@@ -77,13 +76,13 @@ export function Sidebar({ collapsed, onToggleCollapse, onNavigate }: SidebarProp
     <TooltipProvider>
       <aside
         className={cn(
-          "flex h-full flex-col border-r border-border bg-sidebar transition-[width] duration-300",
+          "border-border bg-sidebar flex h-full flex-col border-r transition-[width] duration-300",
           collapsed ? "w-[76px]" : "w-64"
         )}
       >
         <div
           className={cn(
-            "flex h-16 items-center border-b border-border px-4",
+            "border-border flex h-16 items-center border-b px-4",
             collapsed && "justify-center px-0"
           )}
         >
@@ -96,16 +95,16 @@ export function Sidebar({ collapsed, onToggleCollapse, onNavigate }: SidebarProp
 
         <nav className="flex-1 space-y-1 overflow-y-auto p-3">
           {!collapsed && (
-            <p className="px-3 pb-1.5 pt-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+            <p className="text-muted-foreground px-3 pt-2 pb-1.5 text-[11px] font-semibold tracking-wider uppercase">
               Workspace
             </p>
           )}
           {primaryNav.map(renderItem)}
 
-          <div className="my-3 h-px bg-border" />
+          <div className="bg-border my-3 h-px" />
 
           {!collapsed && (
-            <p className="px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+            <p className="text-muted-foreground px-3 pb-1.5 text-[11px] font-semibold tracking-wider uppercase">
               Account
             </p>
           )}
@@ -114,8 +113,8 @@ export function Sidebar({ collapsed, onToggleCollapse, onNavigate }: SidebarProp
 
         {!collapsed && (
           <div className="p-3">
-            <div className="relative overflow-hidden rounded-2xl gradient-brand p-4 text-white shadow-glow">
-              <div className="absolute inset-0 bg-grid opacity-20" />
+            <div className="gradient-brand shadow-glow relative overflow-hidden rounded-2xl p-4 text-white">
+              <div className="bg-grid absolute inset-0 opacity-20" />
               <div className="relative">
                 <Sparkles className="size-5" />
                 <p className="mt-2 text-sm font-semibold">Upgrade to Pro</p>
@@ -124,7 +123,7 @@ export function Sidebar({ collapsed, onToggleCollapse, onNavigate }: SidebarProp
                 </p>
                 <Button
                   size="sm"
-                  className="mt-3 w-full bg-white text-primary hover:bg-white/90"
+                  className="text-primary mt-3 w-full bg-white hover:bg-white/90"
                   asChild
                 >
                   <Link href="/subscription">Upgrade</Link>
@@ -134,12 +133,15 @@ export function Sidebar({ collapsed, onToggleCollapse, onNavigate }: SidebarProp
           </div>
         )}
 
-        <div className="border-t border-border p-3">
+        <div className="border-border border-t p-3">
           <Button
             variant="ghost"
             size={collapsed ? "icon" : "sm"}
             onClick={onToggleCollapse}
-            className={cn("w-full text-muted-foreground", !collapsed && "justify-start")}
+            className={cn(
+              "text-muted-foreground w-full",
+              !collapsed && "justify-start"
+            )}
           >
             <ChevronLeft
               className={cn("size-4 transition-transform", collapsed && "rotate-180")}

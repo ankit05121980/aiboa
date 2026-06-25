@@ -10,16 +10,12 @@ const highlights = [
   { icon: ShieldCheck, text: "Bank-grade, SOC 2 security" },
 ];
 
-export default function AuthLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
       {/* Brand panel */}
-      <div className="relative hidden flex-col justify-between overflow-hidden gradient-brand p-12 text-white lg:flex">
-        <div className="absolute inset-0 bg-grid opacity-20" />
+      <div className="gradient-brand relative hidden flex-col justify-between overflow-hidden p-12 text-white lg:flex">
+        <div className="bg-grid absolute inset-0 opacity-20" />
         <GradientOrbs className="opacity-50 mix-blend-overlay" />
         <div className="relative">
           <Logo href="/" className="[&_span]:text-white" />
@@ -29,7 +25,7 @@ export default function AuthLayout({
           <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1.5 text-sm font-medium backdrop-blur">
             <Sparkles className="size-3.5" /> Ask your business anything.
           </div>
-          <h2 className="mt-6 text-4xl font-bold leading-tight tracking-tight">
+          <h2 className="mt-6 text-4xl leading-tight font-bold tracking-tight">
             Turn scattered documents into conversational analytics.
           </h2>
           <ul className="mt-8 space-y-4">
@@ -67,7 +63,7 @@ export default function AuthLayout({
             <ThemeToggle />
             <Link
               href="/"
-              className="text-sm font-medium text-muted-foreground hover:text-foreground"
+              className="text-muted-foreground hover:text-foreground text-sm font-medium"
             >
               Back to home
             </Link>

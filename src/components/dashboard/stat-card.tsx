@@ -15,14 +15,14 @@ export function StatCard({ stat, index = 0 }: { stat: KpiStat; index?: number })
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay: index * 0.06 }}
     >
-      <Card className="group relative overflow-hidden p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-glow">
+      <Card className="group hover:shadow-glow relative overflow-hidden p-5 transition-all duration-300 hover:-translate-y-1">
         <div
-          className="absolute -right-6 -top-6 size-24 rounded-full opacity-10 blur-2xl transition-opacity group-hover:opacity-20"
+          className="absolute -top-6 -right-6 size-24 rounded-full opacity-10 blur-2xl transition-opacity group-hover:opacity-20"
           style={{ background: stat.accent }}
         />
         <div className="relative flex items-start justify-between">
           <div
-            className="grid size-11 place-items-center rounded-xl text-white shadow-soft"
+            className="shadow-soft grid size-11 place-items-center rounded-xl text-white"
             style={{
               backgroundImage: `linear-gradient(135deg, ${stat.accent}, ${stat.accent}bb)`,
             }}
@@ -43,13 +43,9 @@ export function StatCard({ stat, index = 0 }: { stat: KpiStat; index?: number })
             {Math.abs(stat.delta)}%
           </span>
         </div>
-        <p className="relative mt-4 text-sm text-muted-foreground">{stat.label}</p>
+        <p className="text-muted-foreground relative mt-4 text-sm">{stat.label}</p>
         <p className="relative mt-1 text-2xl font-bold tracking-tight">
-          <CountUp
-            value={stat.value}
-            prefix={stat.prefix}
-            suffix={stat.suffix}
-          />
+          <CountUp value={stat.value} prefix={stat.prefix} suffix={stat.suffix} />
         </p>
       </Card>
     </motion.div>
